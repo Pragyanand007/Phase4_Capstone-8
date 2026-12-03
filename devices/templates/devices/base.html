@@ -1,0 +1,28 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{% block title %}NetPulse{% endblock %}</title>
+	<link rel="stylesheet" href="{% static 'devices/css/style.css' %}">
+</head>
+<body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="brand" href="{% url 'devices:dashboard' %}" aria-label="NetPulse overview">
+				<span class="brand-mark" aria-hidden="true">N</span>
+				<span>NetPulse<span class="brand-dot">.</span></span>
+			</a>
+			<nav class="navigation" aria-label="Main navigation">
+				<a href="{% url 'devices:dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}class="active" aria-current="page"{% endif %}>Overview</a>
+				<a href="{% url 'devices:device_list' %}" {% if request.resolver_match.url_name == 'device_list' %}class="active" aria-current="page"{% endif %}>Devices</a>
+				<a href="{% url 'admin:index' %}">Admin</a>
+			</nav>
+			<a class="button button-primary header-action" href="{% url 'admin:devices_device_add' %}"><span aria-hidden="true">+</span> Add device</a>
+		</div>
+	</header>
+	<main class="main-content">{% block content %}{% endblock %}</main>
+	<footer class="footer"><div>NetPulse <span> / </span> Network inventory</div></footer>
+</body>
+</html>

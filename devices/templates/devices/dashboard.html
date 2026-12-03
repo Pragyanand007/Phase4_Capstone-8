@@ -1,0 +1,35 @@
+{% extends 'devices/base.html' %}
+{% block title %}Overview | NetPulse{% endblock %}
+{% block content %}
+<div class="page-heading">
+	<div>
+		<p class="eyebrow">NETWORK / OVERVIEW</p>
+		<h1>Network overview</h1>
+		<p class="page-description">A snapshot of your device inventory.</p>
+	</div>
+	<a class="button button-secondary" href="{% url 'devices:device_list' %}">View inventory <span aria-hidden="true">&rarr;</span></a>
+</div>
+
+<section aria-labelledby="summary-heading">
+	<div class="section-heading"><h2 id="summary-heading">Inventory summary</h2><span>ALL DEVICES</span></div>
+	<div class="metrics">
+		<div class="metric metric-total"><div class="metric-label">Total devices <span class="metric-icon" aria-hidden="true">#</span></div><strong>{{ counts.total }}</strong><p>Devices in inventory</p></div>
+		<div class="metric metric-online"><div class="metric-label">Online <span class="status-dot" aria-hidden="true"></span></div><strong>{{ counts.online }}</strong><p>Devices marked online</p></div>
+		<div class="metric metric-offline"><div class="metric-label">Offline <span class="status-dot" aria-hidden="true"></span></div><strong>{{ counts.offline }}</strong><p>Devices marked offline</p></div>
+		<div class="metric metric-locations"><div class="metric-label">Locations <span class="metric-icon" aria-hidden="true">#</span></div><strong>{{ counts.locations }}</strong><p>Distinct locations</p></div>
+	</div>
+</section>
+
+<section class="inventory-overview" aria-labelledby="inventory-heading">
+	<div>
+		<p class="eyebrow">DEVICE INVENTORY</p>
+		<h2 id="inventory-heading">Your network, in one place.</h2>
+		{% if counts.total %}
+		<p>Browse {{ counts.total }} device{{ counts.total|pluralize }} across {{ counts.locations }} location{{ counts.locations|pluralize }}.</p>
+		{% else %}
+		<p>Your inventory is empty.</p>
+		{% endif %}
+	</div>
+	<a class="text-link" href="{% url 'devices:device_list' %}">Open inventory <span aria-hidden="true">&rarr;</span></a>
+</section>
+{% endblock %}
